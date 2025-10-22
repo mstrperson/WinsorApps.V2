@@ -40,6 +40,9 @@ namespace WinsorApps.MAUI.Shared.ViewModels
                     MasqSelection = selected;
             });
             _login = login;
+#if DEBUG
+            CanMasquerade = true;
+#endif
         }
 
         private void Api_OnLoginSuccess(object? sender, EventArgs e)
@@ -49,7 +52,9 @@ namespace WinsorApps.MAUI.Shared.ViewModels
             roleTask?.WhenCompleted(() =>
             {
                 var roles = roleTask.Result;
+#if !DEBUG
                 CanMasquerade = roles.Any(role => role.StartsWith("System Admin", StringComparison.InvariantCultureIgnoreCase));
+#endif
             });
 
         }

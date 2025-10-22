@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using System.Collections.Concurrent;
 using System.Collections.Immutable;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
 using WinsorApps.MAUI.Shared;
 using WinsorApps.MAUI.Shared.ViewModels;
 using WinsorApps.Services.Global;
@@ -56,9 +57,10 @@ namespace WinsorApps.MAUI.CDRE.ViewModels
         [ObservableProperty] private bool isBusy;
 
         [RelayCommand]
-        public void LoadEvents()
+        public async Task LoadEvents()
         {
             IsBusy = true;
+            await _eventService.Refresh(OnError.DefaultBehavior(this));
             Events = [.. RecurringEventViewModel.GetClonedViewModels(_eventService.OpenEventList)];
             foreach (var evt in Events)
             {
