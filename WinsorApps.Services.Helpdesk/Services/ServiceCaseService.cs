@@ -232,13 +232,7 @@ public class ServiceCaseService(ApiService api, LocalLoggingService logging) : I
         }
     }
 
-    public async Task SaveCache()
-    {
-        throw new NotImplementedException();
-    }
+    public async Task SaveCache() => await Task.CompletedTask;
 
-    public bool LoadCache()
-    {
-        throw new NotImplementedException();
-    }
+    public bool LoadCache() => false;
 }

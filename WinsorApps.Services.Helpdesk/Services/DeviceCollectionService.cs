@@ -38,7 +38,7 @@ public class DeviceCollectionService(ApiService api) :
 
     public bool LoadCache()
     {
-        return true;
+        return false;
     }
 
     public async Task<CollectionEntry?> PostEntry(CreateCollectionEntry entry, ErrorAction onError) =>

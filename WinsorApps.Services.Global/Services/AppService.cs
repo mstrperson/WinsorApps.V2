@@ -15,7 +15,7 @@ namespace WinsorApps.Services.Global.Services
 
         public void ClearCache() { if (File.Exists($"{_logging.AppStoragePath}{CacheFileName}")) File.Delete($"{_logging.AppStoragePath}{CacheFileName}"); }
         public async Task SaveCache() => await Task.CompletedTask;
-        public bool LoadCache() => true;
+        public bool LoadCache() => false;
         public bool Allowed { get; private set; }
 
         public bool UpdateAvailable { get; private set; }

@@ -150,13 +150,7 @@ public class CheqroomService(ApiService api, LocalLoggingService logging) : IAsy
         }
     }
 
-    public async Task SaveCache()
-    {
-        throw new NotImplementedException();
-    }
+    public async Task SaveCache() => await Task.CompletedTask;
 
-    public bool LoadCache()
-    {
-        throw new NotImplementedException();
-    }
+    public bool LoadCache() => false;
 }

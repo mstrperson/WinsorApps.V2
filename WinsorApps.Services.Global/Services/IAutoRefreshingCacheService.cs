@@ -9,6 +9,7 @@ public interface IAutoRefreshingCacheService : ICacheService
     public Task RefreshInBackground(CancellationToken token, ErrorAction onError);
 }
 
+
 public interface ICacheService
 {
     public event EventHandler? OnCacheRefreshed;

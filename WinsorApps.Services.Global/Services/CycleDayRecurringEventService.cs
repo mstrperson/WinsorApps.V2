@@ -20,27 +20,8 @@ namespace WinsorApps.Services.Global.Services
 
         public string CacheFileName => ".cdre.cache";
         public void ClearCache() { if (File.Exists($"{_logging.AppStoragePath}{CacheFileName}")) File.Delete($"{_logging.AppStoragePath}{CacheFileName}"); }
-        public async Task SaveCache() 
-        {
-            await File.WriteAllTextAsync($"{_logging.AppStoragePath}{CacheFileName}", JsonSerializer.Serialize(RecurringEvents));
-        }
-        public bool LoadCache() 
-        {
-            if (!File.Exists($"{_logging.AppStoragePath}{CacheFileName}"))
-                return false;
-
-            var json = File.ReadAllText($"{_logging.AppStoragePath}{CacheFileName}");
-            try
-            {
-                RecurringEvents = JsonSerializer.Deserialize<List<CycleDayRecurringEvent>>(json) ?? [];
-            }
-            catch
-            {
-                return false;
-            }
-
-            return true;
-        }
+        public async Task SaveCache() => await Task.CompletedTask;
+        public bool LoadCache() => false;
         public List<CycleDayRecurringEvent> RecurringEvents { get; private set; } = [];
 
         public List<CycleDayRecurringEvent> OpenEventList =>

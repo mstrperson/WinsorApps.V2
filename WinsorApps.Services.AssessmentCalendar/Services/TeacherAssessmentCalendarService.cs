@@ -34,7 +34,8 @@ public partial class TeacherAssessmentService(ApiService api, LocalLoggingServic
         List<StudentLateWorkCollection> lateWork,
         Dictionary<string, AssessmentEntryRecord> detailsCache);
 
-    public async Task SaveCache()
+    public async Task SaveCache() => await Task.CompletedTask;
+    /*
     {
         var retryCount = 0;
         TryAgain:
@@ -53,9 +54,10 @@ public partial class TeacherAssessmentService(ApiService api, LocalLoggingServic
                 goto TryAgain;
             }
         }
-    }
+    }*/
 
-    public bool LoadCache()
+    public bool LoadCache() => false;
+    /*
     {
         if (!File.Exists($"{_logging.AppStoragePath}{CacheFileName}"))
             return false;
@@ -91,6 +93,7 @@ public partial class TeacherAssessmentService(ApiService api, LocalLoggingServic
 
         return CourseList.Count > 0;
     }
+    */
 
     public bool Ready { get; private set; } = false;
 

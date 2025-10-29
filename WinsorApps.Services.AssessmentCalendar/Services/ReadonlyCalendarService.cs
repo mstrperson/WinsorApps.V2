@@ -25,12 +25,14 @@ public partial class ReadonlyCalendarService(ApiService api, LocalLoggingService
     public string CacheFileName => ".assessment-calendar-ro.cache";
     public void ClearCache() { if (File.Exists($"{_logging.AppStoragePath}{CacheFileName}")) File.Delete($"{_logging.AppStoragePath}{CacheFileName}"); }
 
-    public async Task SaveCache()
-    {
-        await File.WriteAllTextAsync($"{_logging.AppStoragePath}{CacheFileName}", JsonSerializer.Serialize(AssessmentCalendar));
-    }
+    public async Task SaveCache() => await Task.CompletedTask;
+    /*
+{
+    await File.WriteAllTextAsync($"{_logging.AppStoragePath}{CacheFileName}", JsonSerializer.Serialize(AssessmentCalendar));
+}*/
 
-    public bool LoadCache()
+    public bool LoadCache() => false;
+    /*
     {
         if (!File.Exists($"{_logging.AppStoragePath}{CacheFileName}"))
             return false;
@@ -58,7 +60,7 @@ public partial class ReadonlyCalendarService(ApiService api, LocalLoggingService
         }
 
         return true;
-    }
+    }*/
 
     public List<AssessmentCalendarEvent> AssessmentCalendar { get; private set; } = [];
 

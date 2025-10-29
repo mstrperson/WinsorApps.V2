@@ -27,13 +27,15 @@ public partial class StudentAssessmentService(ApiService api, LocalLoggingServic
 
     private record CacheStructure(List<AssessmentCalendarEvent> assessments, List<AssessmentPassDetail> latePasses);
 
-    public async Task SaveCache()
+    public async Task SaveCache() => await Task.CompletedTask;
+    /*
     {
         var cache = new CacheStructure(MyCalendar, MyLatePasses);
         await File.WriteAllTextAsync($"{_logging.AppStoragePath}{CacheFileName}", JsonSerializer.Serialize(cache));
-    }
+    }*/
 
-    public bool LoadCache()
+    public bool LoadCache() => false;
+    /*
     {
         if (!File.Exists($"{_logging.AppStoragePath}{CacheFileName}"))
             return false;
@@ -69,6 +71,7 @@ public partial class StudentAssessmentService(ApiService api, LocalLoggingServic
 
         return true;
     }
+    */
     public DateTime CacheStartDate = DateTime.Today;
     public DateTime CacheEndDate = DateTime.Today;
 

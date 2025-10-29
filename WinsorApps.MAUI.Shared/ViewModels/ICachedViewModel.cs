@@ -5,6 +5,7 @@ using WinsorApps.Services.Global.Services;
 
 namespace WinsorApps.MAUI.Shared.ViewModels;
 
+
 public interface ICachedViewModel<TViewModel, TModel, TService> 
     where TViewModel : ObservableObject
     where TModel : notnull
