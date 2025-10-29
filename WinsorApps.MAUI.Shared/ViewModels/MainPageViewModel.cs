@@ -165,7 +165,22 @@ public partial class MainPageViewModel : ObservableObject, IBusyViewModel, IErro
         {
             _logging.LogMessage(LocalLoggingService.LogLevel.Information, "New Version Downloaded!");
             _appService.LastVersionUpdated = DateTime.Now;
-            BusyMessage = "The App will now Exit so  you can install the new version!";
+            BusyMessage = "The App will now Exit so  you can install the new version!";var savedPath = result.FilePath;
+        
+            // Shell execution to open the downloaded file
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = savedPath,
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                _logging.LogMessage(LocalLoggingService.LogLevel.Error, $"Failed to open downloaded file: {ex.Message}");
+            }
+            
             await Task.Delay(5000);
 
             Application.Current?.Quit();
@@ -177,5 +192,7 @@ public partial class MainPageViewModel : ObservableObject, IBusyViewModel, IErro
             await Task.Delay(2000);
             Busy = false;
         }
+        
+        
     }
 }

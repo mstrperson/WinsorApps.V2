@@ -223,7 +223,7 @@
                 </HorizontalStackLayout>
 
                 <Label
-                    Text="Add Invitees"
+                    Text="Add Invitees (Hit Enter to Add)"
                     Margin="0"
                     FontAttributes="Bold"
                     TranslationY="13"/>
@@ -234,7 +234,8 @@
                         Placeholder="Type an Email Here"
                         WidthRequest="800"
                         HorizontalOptions="Start"
-                        Margin="0"/>
+                        Margin="0"
+                        ReturnCommand="{Binding Attendees.AddEmailCommand}"/>
                     <Image
                             Source="{AppThemeBinding
                             Light={FontImage FontFamily=FontAwesomeSolid, Color=IndianRed,
