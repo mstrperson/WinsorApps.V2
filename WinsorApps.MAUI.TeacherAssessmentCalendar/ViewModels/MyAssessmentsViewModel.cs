@@ -43,6 +43,7 @@ public partial class AssessmentGroupViewModel :
     [ObservableProperty] private bool isSelected;
     [ObservableProperty] private bool isNew;
     [ObservableProperty] private string label = "";
+    [ObservableProperty] private string id = "";
 
     private AssessmentGroupViewModel() { }
 
@@ -77,17 +78,26 @@ public partial class AssessmentGroupViewModel :
         }
         Course = CourseViewModel.Get(course);
         Label = string.IsNullOrEmpty(Note) ? Course.Course.DisplayName : $"{Course.Course.DisplayName} - {Note}";
-        LoadGroup().SafeFireAndForget(e => e.LogException());
+    }
+
+    public static async Task<AssessmentGroupViewModel> Load(AssessmentGroup group)
+    {
+        var vm = new AssessmentGroupViewModel(group);
+        await vm.LoadGroup();
+        return vm;
     }
 
     [RelayCommand]
     public async Task LoadGroup()
     {
         Note = _group.note;
-        Assessments = [.. Course.Course.CurrentSections.Select(AssessmentEditorViewModel.Create)];
+
+        var models = await _assessmentService.GetAssessmentDetails([.. _group.assessments.Select(ent => ent.assessmentId)], OnError.DefaultBehavior(this));
+
+        Assessments = [.. models.Select(ent => new AssessmentEditorViewModel(ent))];
 
         foreach (var entry in Assessments)
-        {
+        {           
             entry.ShowDetailsRequested += (sender, details) => ShowDetailsRequested?.Invoke(sender, details);
             entry.Selected += (sender, details) => ShowDetailsPageRequested?.Invoke(sender, details);
             entry.StudentSelected += (sender, e) => StudentSelected?.Invoke(this, e);
@@ -111,7 +121,7 @@ public partial class AssessmentGroupViewModel :
                // });
             }
         }
-
+        
         LoadCompleted?.Invoke(this, EventArgs.Empty);
     }
 
@@ -240,7 +250,7 @@ public partial class AssessmentEditorViewModel :
             return;
         }
 
-        if(entry == default)
+        if(entry.IsIncomplete)
         {
             LoadDetails();
             entry = Model.Reduce(AssessmentEntryRecord.Empty);
@@ -268,7 +278,8 @@ public partial class AssessmentEditorViewModel :
     [RelayCommand]
     public void LoadDetails()
     {
-        if (string.IsNullOrEmpty(Model.Reduce(AssessmentEntryRecord.Empty).assessmentId)) return;
+        if (string.IsNullOrEmpty(Model.Reduce(AssessmentEntryRecord.Empty).assessmentId)) 
+            return;
 
         IsInitalized = true;
         HasConflicts = Model.Reduce(AssessmentEntryRecord.Empty).studentConflicts.Count != 0;
@@ -308,17 +319,23 @@ public partial class MyAssessmentsCollectionViewModel :
     public event EventHandler<AssessmentDetailsViewModel>? ShowDetailsPageRequested;
     public event EventHandler<StudentAssessmentRosterEntry>? StudentSelected;
 
+    private bool started = false;
+
     public async Task Initialize(ErrorAction onError)
     {
         await _service.WaitForInit(onError);
 
         await Task.Delay(1000);
-        
-        MyAssessmentGroups = 
-        [.. 
-            _service.MyAssessments
-            .OrderBy(grp => grp.assessments.Select(entry => entry.assessmentDateTime).Min())
-            .Select(grp => new AssessmentGroupViewModel(grp))
+
+        if (started) return;
+        started = true;
+        var ids = _service.MyAssessments.Select(grp => grp.id).ToList();
+        var groups = await _service.GetAssessmentDetails(ids, onError);
+
+
+        MyAssessmentGroups =
+        [..
+            _service.MyAssessments.Select(grp => new AssessmentGroupViewModel(grp))
         ];
 
         foreach (var group in MyAssessmentGroups)
@@ -398,6 +415,7 @@ public partial class MyAssessmentsCollectionViewModel :
         BusyMessage = "Refreshing";
         //await _service.Refresh(OnError.DefaultBehavior(this));
         await _service.GetMyAssessments(OnError.DefaultBehavior(this), DateTime.Today, DateTime.Today.AddMonths(6));
+        started = false;
         await Initialize(OnError.DefaultBehavior(this));
 
         foreach (var group in MyAssessmentGroups)

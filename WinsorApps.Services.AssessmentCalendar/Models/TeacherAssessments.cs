@@ -36,6 +36,8 @@ public record AssessmentEntryRecord(string groupId, string assessmentId, Section
 {
     public static readonly AssessmentEntryRecord Empty = new("", "", SectionRecord.Empty, DateTime.Now, [], [], [], DateTime.MaxValue);
 
+    public bool IsIncomplete => section.sectionId is null || section.sectionId == "";
+
     public AssessmentCalendarEvent ToCalendarEvent(AssessmentGroup group) => 
         new(assessmentId, AssessmentType.Assessment, group.course, group.note, assessmentDateTime, assessmentDateTime.AddMinutes(75), false, []);
 }

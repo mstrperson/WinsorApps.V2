@@ -200,6 +200,8 @@ public partial class ReadonlyCalendarService(ApiService api, LocalLoggingService
         await _api.SendAsync<AssessmentEntryShort?>(HttpMethod.Get, $"api/assessment-calendar/assessments/{assessmentId}",
             onError: onError);
 
+
+
     public async Task<APExamDetail?> GetAPExamDetails(string examId, ErrorAction onError) =>
         await _api.SendAsync<APExamDetail?>(HttpMethod.Get, $"api/assessment-calendar/ap-exam/{examId}",
             onError: onError);
