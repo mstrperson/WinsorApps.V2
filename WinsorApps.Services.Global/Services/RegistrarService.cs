@@ -41,7 +41,7 @@ public class RegistrarService(ApiService api, LocalLoggingService logging) :
 
     public async Task<List<BlockRecord>> ListBlocks() => await _api.SendAsync<List<BlockRecord>>(HttpMethod.Get, "api/schedule/blocks") ?? [];
 
-    public string CacheFileName => ".registrar.cache";
+    public string CacheFileName => ".schedule.cache";
     public void ClearCache() { if (File.Exists($"{_logging.AppStoragePath}{CacheFileName}")) File.Delete($"{_logging.AppStoragePath}{CacheFileName}"); }
     public async Task SaveCache()
     {
@@ -375,14 +375,14 @@ public class RegistrarService(ApiService api, LocalLoggingService logging) :
     /// </summary>
     /// <param name="user"></param>
     /// <returns></returns>
+    [Obsolete]
     public string GetUniqueDisplayNameFor(UserRecord user)
     {
         if(_uniqueNameCache.TryGetValue(user, out var cached)) 
             return cached;
 
-        var name = AllUsers.GetUniqueNameWithin(user);
-        _uniqueNameCache[user] = name;
-        return name;
+        _uniqueNameCache[user] = user.uniqueDisplayName;
+        return user.uniqueDisplayName;
     }
 
     /// <summary>
@@ -590,19 +590,21 @@ public class RegistrarService(ApiService api, LocalLoggingService logging) :
         MyRoles = await Me.GetRoles(_api);
 
         Ready = true;
-        GetUniqueNames().SafeFireAndForget(e => e.LogException(_logging));
+        //GetUniqueNames().SafeFireAndForget(e => e.LogException(_logging));
         //SaveCache();
     }
 
     public bool UniqueNamesReady { get; private set; } = false;
 
-    public async Task WaitForUniqueNames()
-    {
+    public async Task WaitForUniqueNames() => await Task.CompletedTask;
+    /*{
         while (!UniqueNamesReady)
             await Task.Delay(100);
     }
+    [Obsolete]
     private async Task GetUniqueNames()
     {
+        using DebugTimer _ = new($"Getting Unique names for {AllUsers.Count} users");
         foreach (var user in AllUsers)
             GetUniqueDisplayNameFor(user);
         var check = _uniqueNameCache.Values.Count == _uniqueNameCache.Values.Distinct().Count();
@@ -632,7 +634,7 @@ public class RegistrarService(ApiService api, LocalLoggingService logging) :
         UniqueNamesReady = true;
         await SaveCache();
     }
-    
+    */
     
 
     /// <summary>

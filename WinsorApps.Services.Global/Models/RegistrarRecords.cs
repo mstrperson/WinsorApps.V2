@@ -47,7 +47,7 @@ public record AdvisorRecord(string id, int blackbaudId, string firstName, string
 /// <param name="email">Email address used for logging in and communication.</param>
 /// <param name="studentInfo"></param>
 public record UserRecord(string id = "", int blackbaudId = -1, string firstName = "", 
-    string nickname = "", string lastName = "", string email = "",
+    string nickname = "", string lastName = "", string email = "", string uniqueDisplayName = "",
     StudentInfoRecord? studentInfo = null, bool hasLogin = false, DocumentHeader? photo = null)
 {
     public static readonly UserRecord Empty = new();
@@ -77,15 +77,8 @@ public record StudentRecordShort(
 {
     public static implicit operator StudentRecordShort(UserRecord student) =>
         student.studentInfo is null ? 
-        new StudentRecordShort(student.id, $"{student.firstName} {student.lastName}", student.email, 0, "N/A", "N/A"):
-        new StudentRecordShort(student.id,
-            student.requiresNameDistinction ?
-                student.firstName == student.nickname ?
-                    $"{student.firstName} {student.lastName}" :
-                    $"{student.nickname} ({student.firstName}) {student.lastName}" :
-            student.requiresYearDistinction ?
-                $"{student.nickname} {student.lastName} [{student.studentInfo?.className}]" :
-                $"{student.nickname} {student.lastName}",
+        new StudentRecordShort(student.id, student.uniqueDisplayName, student.email, 0, "N/A", "N/A"):
+        new StudentRecordShort(student.id, student.uniqueDisplayName,
             student.email,
             student.studentInfo?.gradYear ?? 0, student.studentInfo?.className ?? "", student.studentInfo?.advisor is null ? "" :
             $"{student.studentInfo?.advisor?.firstName} {student.studentInfo?.advisor?.lastName}");

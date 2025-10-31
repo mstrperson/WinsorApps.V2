@@ -120,8 +120,6 @@ public partial class AllMyStudentsViewModel :
     public async Task Initialize(ErrorAction onError)
     {
         await _service.WaitForInit(onError);
-
-        await _registrar.WaitForUniqueNames();
         
         var students = _registrar.StudentList.Select(u => (StudentRecordShort)u);
 

@@ -118,17 +118,7 @@ public partial class UserViewModel :
     }
 
     [RelayCommand]
-    public void GetUniqueDisplayName()
-    {
-        try
-        {
-            DisplayName = _registrar.GetUniqueDisplayNameFor(Model.Reduce(UserRecord.Empty));
-        }
-        catch (ServiceNotReadyException)
-        {
-            // ignore
-        }
-    }
+    public void GetUniqueDisplayName() => DisplayName = Model.Map(u => u.uniqueDisplayName).Reduce("");
 
 
     [RelayCommand]
