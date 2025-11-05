@@ -189,7 +189,7 @@ public partial class NewWorkoutViewModel :
         _registrar = registrar;
         _workoutService = workoutService;
 
-        _registrar.WaitForUniqueNames()
+        _registrar.WaitForInit(OnError.DefaultBehavior(this))
             .WhenCompleted(() =>
             {
                 StudentSearch.SetAvailableUsers(_registrar.AllUsers);
