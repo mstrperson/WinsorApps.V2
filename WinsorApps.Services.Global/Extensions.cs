@@ -160,6 +160,7 @@ public record DateRangeWrapper(DateOnly start, DateOnly end)
     public DateRangeWrapper(DateTime start, DateTime end) : this(DateOnly.FromDateTime(start), DateOnly.FromDateTime(end)) { }
 }
 
+
 public class DateRangeWrapperJsonConverter : JsonConverter<DateRangeWrapper>
 {
     private record DR(DateOnly start, DateOnly end);
