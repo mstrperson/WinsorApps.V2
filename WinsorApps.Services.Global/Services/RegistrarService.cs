@@ -457,6 +457,7 @@ public class RegistrarService(ApiService api, LocalLoggingService logging) :
         {
             if (_students.Count == 0)
             {
+                using DebugTimer _ = new("Getting Student List from API");
                 var result = await _api.SendAsync<List<UserRecord>>(HttpMethod.Get, "api/users/students");
                 _students = [..
                     result ?? []
