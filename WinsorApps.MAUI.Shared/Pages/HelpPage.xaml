@@ -14,6 +14,7 @@
     </ContentPage.Resources>
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Logout" Command="{Binding LogoutCommand}" />
+        <ToolbarItem Text="Download Latest Version" Command="{Binding DownloadLatestVersionCommand}" />
     </ContentPage.ToolbarItems>
     <ScrollView>
         <VerticalStackLayout

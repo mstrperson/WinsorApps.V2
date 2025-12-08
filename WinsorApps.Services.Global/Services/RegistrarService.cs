@@ -566,7 +566,7 @@ public class RegistrarService(ApiService api, LocalLoggingService logging) :
         var getTeachers = GetTeachersAsync();
         var getStudents = GetStudentsAsync();
         var getEmployees = GetEmployeesAsync();
-        var acad = GetMyAcademicScheduleAsync();
+        var acad = GetMyAcademicScheduleAsync(true);
 
         List<Task> tasks =
             [getSchoolYearTask, sbc, mySched, getCourses, getTeachers, getStudents, getEmployees, acad];

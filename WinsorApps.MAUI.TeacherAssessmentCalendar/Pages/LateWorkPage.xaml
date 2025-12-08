@@ -15,7 +15,10 @@
     <ContentPage.ToolbarItems>
         <ToolbarItem
             StyleClass="RefreshButton"
-            Command="{Binding SelectedSection.LoadLateWorkCommand}" />
+            Command="{Binding ReloadCommand}" />
+        <ToolbarItem
+            Text="Reload"
+            Command="{Binding ReloadCommand}"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <ScrollView>

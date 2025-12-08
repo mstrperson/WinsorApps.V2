@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:conv="clr-namespace:WinsorApps.MAUI.Shared.Converters;assembly=WinsorApps.MAUI.Shared"
              xmlns:vm="clr-namespace:WinsorApps.MAUI.WorkoutSignIn.ViewModels"
-             xmlns:svm="clr-namespace:WinsorApps.MAUI.Shared.WorkoutSignin.ViewModels;assembly=WinsorApps.MAUI.Shared.WorkoutSignin"
+             xmlns:svm="clr-namespace:WinsorApps.MAUI.Shared.Athletics.ViewModels;assembly=WinsorApps.MAUI.Shared.Athletics"
              xmlns:gvm="clr-namespace:WinsorApps.MAUI.Shared.ViewModels;assembly=WinsorApps.MAUI.Shared"
              x:Class="WinsorApps.MAUI.WorkoutSignIn.MainPage"
              x:DataType="vm:WorkoutListPageViewModel">

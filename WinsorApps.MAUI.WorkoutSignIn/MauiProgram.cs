@@ -4,10 +4,13 @@ using CommunityToolkit.Maui.Core;
 using Microsoft.Extensions.Logging;
 using WinsorApps.MAUI.Shared;
 using WinsorApps.MAUI.Shared.ViewModels;
-using WinsorApps.MAUI.Shared.WorkoutSignin;
+using WinsorApps.MAUI.Shared.Athletics;
 using WinsorApps.Services.Global.Services;
 using WinsorApps.Services.Global;
 using WinsorApps.Services.Global.Models;
+using WinsorApps.Services.Athletics.Services;
+using WinsorApps.MAUI.WorkoutSignIn.ViewModels;
+using WinsorApps.MAUI.Shared.Athletics.ViewModels;
 
 namespace WinsorApps.MAUI.WorkoutSignIn
 {
@@ -32,6 +35,11 @@ namespace WinsorApps.MAUI.WorkoutSignIn
                 .AddGlobalServices()
                 .AddWorkoutServices();
 
+            builder.Services.AddSingleton<WorkoutService>();
+            builder.Services.AddTransient<NewWorkoutViewModel>();
+            builder.Services.AddSingleton<WorkoutListPageViewModel>();
+            builder.Services.AddSingleton<MainPage>();
+
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
@@ -43,7 +51,9 @@ namespace WinsorApps.MAUI.WorkoutSignIn
             ServiceHelper.GetService<ApiService>().Initialize(err => logging.LogMessage(LocalLoggingService.LogLevel.Error,
                 err.type, err.error)).SafeFireAndForget(e => e.LogException(logging));
 
-            if(!SavedCredential.HasSavedCred)
+            var SavedCredential = ServiceHelper.GetService<ISavedCredential>();
+
+            if (!SavedCredential.SavedCredExists)
             {
                 SavedCredential.Save("athletics.signin@winsor.edu", "#&#FYQ055zbk");
             }

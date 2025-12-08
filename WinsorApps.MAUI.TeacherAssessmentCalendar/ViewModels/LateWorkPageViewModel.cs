@@ -28,6 +28,13 @@ public partial class LateWorkPageViewModel(TeacherAssessmentService service, Reg
 
     public event EventHandler<ErrorRecord>? OnError;
 
+    [RelayCommand]
+    public async Task Reload()
+    {
+        await _registrar.GetMyAcademicScheduleAsync(true);
+        await Initialize(OnError.DefaultBehavior(this));
+    }
+
     public async Task Initialize(ErrorAction onError)
     {
         await _service.WaitForInit(onError);

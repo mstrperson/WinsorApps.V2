@@ -7,11 +7,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using WinsorApps.MAUI.Shared;
+using WinsorApps.MAUI.Shared.Athletics.ViewModels;
 using WinsorApps.MAUI.Shared.ViewModels;
-using WinsorApps.MAUI.Shared.WorkoutSignin.ViewModels;
+using WinsorApps.Services.Athletics.Services;
 using WinsorApps.Services.Global;
 using WinsorApps.Services.Global.Models;
-using WinsorApps.Services.WorkoutSignIn.Services;
 
 namespace WinsorApps.MAUI.WorkoutSignIn.ViewModels;
 

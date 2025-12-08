@@ -1,8 +1,10 @@
 ﻿using AsyncAwaitBestPractices;
+using CommunityToolkit.Maui.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System.Collections.Immutable;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using WinsorApps.Services.Global;
 using WinsorApps.Services.Global.Models;
 using WinsorApps.Services.Global.Services;
@@ -108,6 +110,40 @@ namespace WinsorApps.MAUI.Shared.ViewModels
             IsMasqing = false;
             LoggedInUser = UserViewModel.Get(_api.UserInfo!);
             Busy = false;
+        }
+
+        [RelayCommand]
+        public async Task DownloadLatestVersion()
+        {
+            Busy = true;
+            BusyMessage = "Downloading latest version...";
+            var latest = await _app.DownloadLatestVersion(OnError.DefaultBehavior(this));
+            if (latest is null)
+            {
+                Busy = false;
+                return;
+            }
+
+            BusyMessage = "Saving latest version...";
+            var fileSaveResult = await FileSaver.Default.SaveAsync(latest.fileName, latest.contentStream);
+            if(!fileSaveResult.IsSuccessful)
+            {
+                Busy = false;
+                return;
+            }
+
+            BusyMessage = "Latest version saved.  Exiting App so you can install the new version.";
+            ProcessStartInfo startInfo = new()
+            {
+                FileName = fileSaveResult.FilePath,
+                UseShellExecute = true
+            };
+
+            Process.Start(startInfo);
+
+
+            await Task.Delay(2000); // give the user a moment to see the message
+            Application.Current?.Quit();
         }
         
         [RelayCommand]
